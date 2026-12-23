@@ -5,6 +5,10 @@ LANGUAGE ~Chinese(Simplified)~ ~chs~ ~vphermit\chs\setup.tra~
 
 BEGIN @001 // vphermit Kit 
 
+ACTION_IF GAME_IS ~bgee bg2ee eet~ OR FILE_EXISTS_IN_GAME BD1000.are THEN BEGIN
+
+	INCLUDE ~vphermit/lib/fl#add_kit_ee.tpa~
+	
 ADD_KIT ~vphermit~
 ~vphermit            1           0           1          1          0          0          0          0~
 ~vphermit 0 1 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 0 0 0 1 1 0 1 1 1 1 1 2 2 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~
@@ -22,6 +26,16 @@ ADD_KIT ~vphermit~
 SAY~血族隐者~
 SAY~血族隐者~
 SAY@002
+
+	LAF fl#add_kit_ee
+	  STR_VAR
+	    kit_name = vphermit
+	    clswpbon = ~0 0 2~
+	    hpclass = ~HPROG~
+
+	END
+
+END
 
 COPY ~vphermit\noword~ ~override~
 
@@ -294,4 +308,4 @@ COPY ~vphermit\vphermit\vp15.itm~ ~override\vp15.itm~
   SAY NAME2 @052
   SAY DESC @053
 
-AT_INTERACTIVE_EXIT ~vphermit\readme.txt~
+AT_INTERACTIVE_EXIT ~vphermit\chs\readme.txt~
